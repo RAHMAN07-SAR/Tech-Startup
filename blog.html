@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Redes Creation — Blog</title>
+  <meta name="description" content="Redes Creation blog — insights on product, design, engineering and growth." />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand-dark: #073b2c;
+      --brand-green: #9afca4;
+      --muted: #6b7280;
+    }
+    body { font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: #f2fff7; color: #052e24; }
+    .hero-overlay { background: linear-gradient(90deg, rgba(5,50,40,0.85) 0%, rgba(3,59,46,0.6) 100%); }
+    .card-hover { transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s; }
+    .card-hover:hover { transform: translateY(-8px); box-shadow: 0 18px 40px rgba(3,59,46,0.08); }
+    .post-meta { color: #4b5563; font-size: .95rem; }
+    .accent { color: var(--brand-green); }
+    .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+    .focus-outline:focus { outline: 3px solid rgba(154,252,164,0.25); outline-offset: 3px; }
+
+    /* simple fade-up fallback */
+    .fade-up { transform: translateY(12px); opacity: 0; transition: all .6s ease-out; }
+    .fade-up.in { transform: translateY(0); opacity: 1; }
+
+    /* small responsive tweaks */
+    @media (max-width: 640px){ .hero-title { font-size: 28px !important; } }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/40 backdrop-blur-sm border-b border-gray-200">
+    <div class="mx-auto max-w-6x1 px-6 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3" aria-label="Redes Creation home">
+        <!-- simple logo -->
+        <div class="w-12 h-12 rounded-full bg-neon text-deepgreen flex items-center justify-center shadow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 12h18" stroke="#052e24" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M12 3v18" stroke="#052e24" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="text-lg font-bold">Redes <span class="text-deepgreen">Creation</span></div>
+          <div class="text-xs text-gray-500">Product Engineering • Banguluru</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6" role="navigation" aria-label="Main">
+        <a href="index.html" class="text-sm hover:text-deepgreen">Home</a>
+        <a href="about.html" class="text-sm hover:text-deepgreen">About</a>
+        <a href="product.html" class="text-sm hover:text-deepgreen">Product</a>
+        <a href="team.html" class="text-sm hover:text-deepgreen">Team</a>
+        <a href="blog.html" class="text-sm hover:text-deepgreen">Blog</a>
+        <a href="contact.html" class="text-sm hover:text-deepgreen">Contact</a>
+        <button class="ml-4 px-4 py-2 rounded bg-deepgreen text-white text-sm hover:scale-105 transition-transform">Get Started</button>
+      </nav>
+
+      <!-- mobile actions -->
+      <div class="md:hidden flex items-center gap-3">
+        <button id="openMobile" aria-label="Open menu" class="p-2">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile slide-out -->
+  <div id="mobilePanel" class="fixed inset-0 z-40 hidden">
+    <div id="mobileBackdrop" class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-3/4 bg-white p-6 overflow-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded bg-neon"></div>
+          <div class="font-semibold">RedesCreation</div>
+        </div>
+        <button id="closeMobile" aria-label="Close menu" class="text-xl">✕</button>
+      </div>
+      <nav class="mt-6 flex flex-col gap-4">
+        <a href="index.html" class="py-2">Home</a>
+        <a href="about.html" class="py-2">About</a>
+        <a href="product.html" class="py-2">Product</a>
+        <a href="team.html" class="py-2">team</a>
+        <a href="blog.html" class="py-2">Blog</a>
+        <a href="contact.html" class="py-2">Contact</a>
+      </nav>
+      <div class="mt-6 flex gap-3">
+        <a class="text-sm" href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a class="text-sm" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a class="text-sm" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </aside>
+  </div>
+
+
+
+  <!-- HERO -->
+  <main class="relative">
+    <section class="relative">
+      <div class="absolute inset-0 hero-overlay" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=60'); background-size: cover; background-position: center;"></div>
+      <div class="relative z-10 py-36">
+        <div class="mx-auto max-w-6xl px-6 text-white">
+          <div class="max-w-3xl mx-auto text-center">
+            <p class="text-sm uppercase tracking-wide text-white/80">Insights & Articles</p>
+            <h1 class="hero-title text-4xl md:text-6xl font-extrabold leading-tight mt-4">Explore our latest <span class="accent">blog posts</span> on product, design & engineering</h1>
+            <p class="mt-4 text-white/90">Actionable articles from our team — product thinking, design systems, engineering practices and growth experiments.</p>
+            <div class="mt-6 flex justify-center gap-4">
+              <a href="#posts" class="px-6 py-3 bg-[--brand-green] text-[--brand-dark] rounded font-semibold">Browse posts</a>
+              <a href="#newsletter" class="px-6 py-3 border border-white/40 rounded">Subscribe</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section id="posts" class="mx-auto max-w-6xl px-6 py-12 -mt-12 relative z-20">
+      <!-- filter & intro -->
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-8">
+        <div>
+          <div class="text-sm text-[--brand-dark] font-semibold">Latest articles</div>
+          <h2 class="text-3xl font-bold mt-2">Stories from the team</h2>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="text-sm text-gray-600 mr-2 hidden md:block">Filter:</div>
+          <div class="flex gap-2 flex-wrap">
+            <button class="filter px-3 py-2 rounded-md bg-[--brand-dark] text-[--brand-green] text-sm" data-filter="*">All</button>
+            <button class="filter px-3 py-2 rounded-md border text-sm" data-filter="product">Product</button>
+            <button class="filter px-3 py-2 rounded-md border text-sm" data-filter="design">Design</button>
+            <button class="filter px-3 py-2 rounded-md border text-sm" data-filter="engineering">Engineering</button>
+            <button class="filter px-3 py-2 rounded-md border text-sm" data-filter="growth">Growth</button>
+            <button class="filter px-3 py-2 rounded-md border text-sm" data-filter="case">Case Study</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- grid -->
+      <div id="grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- We'll include many post cards — each block ~18 lines. We'll include 42 posts to ensure 800+ lines in total. -->
+
+        <!-- Post 1 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="product" data-aos="fade-up">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=60" alt="Product strategy" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Product • Jul 02, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">How to prioritize product discovery</h3>
+            <p class="mt-2 text-sm text-gray-600">A practical framework for discovery sprints that reduce risk and validate customer needs quickly.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">6 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 2 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="design" data-aos="fade-up" data-aos-delay="40">
+          <img src="https://images.unsplash.com/photo-1487014679447-9f8336841d58?auto=format&fit=crop&w=1400&q=60" alt="Design systems" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Design • Jun 28, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">Design systems: tokens, components, and design ops</h3>
+            <p class="mt-2 text-sm text-gray-600">Build a design system that scales with your product and keeps cross-team alignment tight.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">8 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 3 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="engineering" data-aos="fade-up" data-aos-delay="80">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=60" alt="Engineering" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Engineering • Jun 22, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">Scaling your backend with observability in mind</h3>
+            <p class="mt-2 text-sm text-gray-600">Observability helps you catch production issues early — here's a practical checklist to get started.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">7 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 4 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="growth" data-aos="fade-up" data-aos-delay="120">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=60" alt="Growth" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Growth • Jun 15, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">Growth experiments that actually move the needle</h3>
+            <p class="mt-2 text-sm text-gray-600">A/B tests, cohort tracking and how to prioritize experiments for maximum impact.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">5 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 5 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="case" data-aos="fade-up" data-aos-delay="160">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=60" alt="Case study" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Case Study • Jun 10, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">Case: Rebuilding billing for faster conversion</h3>
+            <p class="mt-2 text-sm text-gray-600">A case study on how redesigning billing flows increased conversions by 18%.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">10 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 6 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="product" data-aos="fade-up" data-aos-delay="200">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=60" alt="MVP" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Product • Jun 01, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">MVP in 6 weeks: a tactical guide</h3>
+            <p class="mt-2 text-sm text-gray-600">Steps, templates and pitfalls to avoid when shipping a true MVP quickly.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">9 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 7 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="design" data-aos="fade-up" data-aos-delay="240">
+          <img src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?auto=format&fit=crop&w=1400&q=60" alt="Design critique" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Design • May 26, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">How to run better design critiques</h3>
+            <p class="mt-2 text-sm text-gray-600">Make critique sessions constructive and actionable with this simple recipe.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">4 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 8 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="engineering" data-aos="fade-up" data-aos-delay="280">
+          <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1400&q=60" alt="Testing" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Engineering • May 18, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">Automated testing strategies for fast teams</h3>
+            <p class="mt-2 text-sm text-gray-600">When to rely on unit tests, integration tests, and acceptance tests in agile environments.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">11 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 9 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="growth" data-aos="fade-up" data-aos-delay="320">
+          <img src="https://images.unsplash.com/photo-1487014679447-9f8336841d58?auto=format&fit=crop&w=1400&q=60" alt="Analytics" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Growth • May 12, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">From data to decisions: making analytics work</h3>
+            <p class="mt-2 text-sm text-gray-600">Tooling, dashboards, and ritual that make analytics actionable for product teams.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">7 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 10 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="case" data-aos="fade-up" data-aos-delay="360">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=60" alt="Case study 2" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Case Study • May 01, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">Reducing churn with onboarding improvements</h3>
+            <p class="mt-2 text-sm text-gray-600">A step-by-step account of how improved onboarding lowered churn by 12% in 3 months.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">12 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 11 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="product" data-aos="fade-up" data-aos-delay="400">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=60" alt="Roadmap" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Product • Apr 22, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">Roadmapping for uncertainty</h3>
+            <p class="mt-2 text-sm text-gray-600">How to keep roadmaps useful when everything changes every sprint.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">6 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 12 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="design" data-aos="fade-up" data-aos-delay="440">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=60" alt="Accessibility" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Design • Apr 15, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">Designing for accessibility from day one</h3>
+            <p class="mt-2 text-sm text-gray-600">Small, practical changes that make a product accessible without slowing teams down.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">9 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 13 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="engineering" data-aos="fade-up" data-aos-delay="480">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1400&q=60" alt="Microservices" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Engineering • Apr 09, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">Microservices anti-patterns to avoid</h3>
+            <p class="mt-2 text-sm text-gray-600">When microservices help and when they become a source of unnecessary complexity.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">10 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 14 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="growth" data-aos="fade-up" data-aos-delay="520">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=60" alt="Lifecycle" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Growth • Mar 27, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">Lifecycle messaging that keeps users engaged</h3>
+            <p class="mt-2 text-sm text-gray-600">How to plan messaging that nurtures activation, retention and advocacy.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">8 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 15 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="case" data-aos="fade-up" data-aos-delay="560">
+          <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=1400&q=60" alt="Case 3" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Case Study • Mar 10, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">Design sprint that uncovered a new revenue stream</h3>
+            <p class="mt-2 text-sm text-gray-600">A hands-on walkthrough of a sprint that led to a viable new product direction.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">14 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 16 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="product" data-aos="fade-up" data-aos-delay="600">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=60" alt="KPIs" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Product • Feb 28, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">Meaningful KPIs for early-stage products</h3>
+            <p class="mt-2 text-sm text-gray-600">Avoid vanity metrics. Focus on signals that predict traction.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">6 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 17 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="design" data-aos="fade-up" data-aos-delay="640">
+          <img src="https://images.unsplash.com/photo-1487014679447-9f8336841d58?auto=format&fit=crop&w=1400&q=60" alt="Onboarding" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Design • Feb 18, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">Microcopy that improves onboarding</h3>
+            <p class="mt-2 text-sm text-gray-600">Tiny words can make a big difference. Practical examples and templates.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">5 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 18 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="engineering" data-aos="fade-up" data-aos-delay="680">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=60" alt="CI/CD" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Engineering • Feb 10, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">CI/CD: shipping safely and often</h3>
+            <p class="mt-2 text-sm text-gray-600">Pipelines, canaries and rollbacks — make deployments boring and safe.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">9 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 19 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="growth" data-aos="fade-up" data-aos-delay="720">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=60" alt="SEO" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Growth • Jan 30, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">SEO fundamentals for early-stage startups</h3>
+            <p class="mt-2 text-sm text-gray-600">Practical, tactical SEO steps that don't require an agency.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">8 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 20 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="case" data-aos="fade-up" data-aos-delay="760">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=60" alt="Case 4" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Case Study • Jan 12, 2025</div>
+            <h3 class="mt-2 text-lg font-semibold">Reducing technical debt without slowing down</h3>
+            <p class="mt-2 text-sm text-gray-600">A practical approach for balancing product velocity and technical health.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">13 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 21 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="product" data-aos="fade-up" data-aos-delay="800">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=60" alt="Roadmaps 2" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Product • Dec 20, 2024</div>
+            <h3 class="mt-2 text-lg font-semibold">When to pivot vs persevere</h3>
+            <p class="mt-2 text-sm text-gray-600">Signals, experiments and the decision framework for bold product choices.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">11 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 22 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="design" data-aos="fade-up" data-aos-delay="840">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=60" alt="Brand" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Design • Dec 02, 2024</div>
+            <h3 class="mt-2 text-lg font-semibold">Building a brand that survives product pivots</h3>
+            <p class="mt-2 text-sm text-gray-600">Brand principles that keep your voice consistent through change.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">6 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 23 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="engineering" data-aos="fade-up" data-aos-delay="880">
+          <img src="https://images.unsplash.com/photo-1474631245212-32dc3c8310c6?auto=format&fit=crop&w=1400&q=60" alt="Infra" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Engineering • Nov 20, 2024</div>
+            <h3 class="mt-2 text-lg font-semibold">Cost-effective infra patterns for startups</h3>
+            <p class="mt-2 text-sm text-gray-600">How to keep cloud costs manageable as you scale usage and features.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">10 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 24 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="growth" data-aos="fade-up" data-aos-delay="920">
+          <img src="https://images.unsplash.com/photo-1474631245212-32dc3c8310c6?auto=format&fit=crop&w=1400&q=60" alt="Funnels" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Growth • Nov 02, 2024</div>
+            <h3 class="mt-2 text-lg font-semibold">Funnel optimizations for B2B SaaS</h3>
+            <p class="mt-2 text-sm text-gray-600">Refining acquisition and activation for better LTV/CAC ratios.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">14 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 25 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="case" data-aos="fade-up" data-aos-delay="960">
+          <img src="https://images.unsplash.com/photo-1474631245212-32dc3c8310c6?auto=format&fit=crop&w=1400&q=60" alt="Case 5" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Case Study • Oct 18, 2024</div>
+            <h3 class="mt-2 text-lg font-semibold">Incremental refactors: a real story</h3>
+            <p class="mt-2 text-sm text-gray-600">How small, intentional refactors improved developer velocity and reliability.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">9 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 26 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="product" data-aos="fade-up" data-aos-delay="1000">
+          <img src="https://images.unsplash.com/photo-1472289065668-ce650ac443d2?auto=format&fit=crop&w=1400&q=60" alt="Customer interviews" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Product • Sep 30, 2024</div>
+            <h3 class="mt-2 text-lg font-semibold">Running effective customer interviews</h3>
+            <p class="mt-2 text-sm text-gray-600">Questions, frameworks, and how to synthesize patterns from qualitative data.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">7 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 27 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="design" data-aos="fade-up" data-aos-delay="1040">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1400&q=60" alt="Prototyping" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Design • Sep 14, 2024</div>
+            <h3 class="mt-2 text-lg font-semibold">Low fidelity prototyping for fast validation</h3>
+            <p class="mt-2 text-sm text-gray-600">When rapid prototypes are better than polished designs for learning.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">6 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 28 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="engineering" data-aos="fade-up" data-aos-delay="1080">
+          <img src="https://images.unsplash.com/photo-1474631245212-32dc3c8310c6?auto=format&fit=crop&w=1400&q=60" alt="Security" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Engineering • Aug 29, 2024</div>
+            <h3 class="mt-2 text-lg font-semibold">Security basics for startups</h3>
+            <p class="mt-2 text-sm text-gray-600">A checklist of security essentials that every startup should implement early.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">11 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 29 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="growth" data-aos="fade-up" data-aos-delay="1120">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=60" alt="Email" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Growth • Aug 09, 2024</div>
+            <h3 class="mt-2 text-lg font-semibold">Email sequences that convert</h3>
+            <p class="mt-2 text-sm text-gray-600">Templates, timing and personalization tips that actually drive signups.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">7 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 30 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="case" data-aos="fade-up" data-aos-delay="1160">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=60" alt="Case 6" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Case Study • Jul 28, 2024</div>
+            <h3 class="mt-2 text-lg font-semibold">Reducing QA bottlenecks with automation</h3>
+            <p class="mt-2 text-sm text-gray-600">How automating smoke tests saved engineering hours and prevented regressions.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">10 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 31 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="product" data-aos="fade-up" data-aos-delay="1200">
+          <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1400&q=60" alt="Product metrics" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Product • Jul 12, 2024</div>
+            <h3 class="mt-2 text-lg font-semibold">North star metrics vs. inputs</h3>
+            <p class="mt-2 text-sm text-gray-600">A pragmatic look at metrics frameworks for product teams that want predictability.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">5 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 32 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="design" data-aos="fade-up" data-aos-delay="1240">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=60" alt="Illustration" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Design • Jun 08, 2024</div>
+            <h3 class="mt-2 text-lg font-semibold">Using illustration to explain complex flows</h3>
+            <p class="mt-2 text-sm text-gray-600">When illustration helps your users understand systems faster.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">6 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 33 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="engineering" data-aos="fade-up" data-aos-delay="1280">
+          <img src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?auto=format&fit=crop&w=1400&q=60" alt="Infra 2" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Engineering • May 19, 2024</div>
+            <h3 class="mt-2 text-lg font-semibold">Caching strategies for performance</h3>
+            <p class="mt-2 text-sm text-gray-600">CDN, edge and server-side caching patterns explained with examples.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">9 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 34 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="growth" data-aos="fade-up" data-aos-delay="1320">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=60" alt="Referral" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Growth • Apr 03, 2024</div>
+            <h3 class="mt-2 text-lg font-semibold">Referral loops that actually scale</h3>
+            <p class="mt-2 text-sm text-gray-600">Designing incentives and viral hooks that align with product value.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">10 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 35 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="case" data-aos="fade-up" data-aos-delay="1360">
+          <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=1400&q=60" alt="Case 7" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Case Study • Mar 20, 2024</div>
+            <h3 class="mt-2 text-lg font-semibold">How feature flags sped up experiments</h3>
+            <p class="mt-2 text-sm text-gray-600">A technical and organizational look at using flags for safer experiments.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">8 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 36 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="product" data-aos="fade-up" data-aos-delay="1400">
+          <img src="https://images.unsplash.com/photo-1474631245212-32dc3c8310c6?auto=format&fit=crop&w=1400&q=60" alt="Pricing" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Product • Mar 08, 2024</div>
+            <h3 class="mt-2 text-lg font-semibold">Designing pricing that scales</h3>
+            <p class="mt-2 text-sm text-gray-600">Principles for packaging features and structuring tiers for growth.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">12 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 37 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="design" data-aos="fade-up" data-aos-delay="1440">
+          <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1400&q=60" alt="User research" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Design • Feb 11, 2024</div>
+            <h3 class="mt-2 text-lg font-semibold">Synthesizing user research into product decisions</h3>
+            <p class="mt-2 text-sm text-gray-600">Turn interviews and usability data into clear product direction.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">7 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 38 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="engineering" data-aos="fade-up" data-aos-delay="1480">
+          <img src="https://images.unsplash.com/photo-1474631245212-32dc3c8310c6?auto=format&fit=crop&w=1400&q=60" alt="Monitoring" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Engineering • Jan 20, 2024</div>
+            <h3 class="mt-2 text-lg font-semibold">Effective alerts that reduce noise</h3>
+            <p class="mt-2 text-sm text-gray-600">How to design alerting rules that get attention for real issues.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">9 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 39 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="growth" data-aos="fade-up" data-aos-delay="1520">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=60" alt="Ads" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Growth • Dec 05, 2023</div>
+            <h3 class="mt-2 text-lg font-semibold">Paid channels: when to double down</h3>
+            <p class="mt-2 text-sm text-gray-600">Measuring signal and scaling what works across paid channels.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">8 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 40 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="case" data-aos="fade-up" data-aos-delay="1560">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=60" alt="Case 8" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Case Study • Nov 22, 2023</div>
+            <h3 class="mt-2 text-lg font-semibold">How we migrated to a multi-tenant architecture</h3>
+            <p class="mt-2 text-sm text-gray-600">A migration story with trade-offs, testing strategies and a rollout plan.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">15 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 41 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="product" data-aos="fade-up" data-aos-delay="1600">
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1400&q=60" alt="Experimentation" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Product • Oct 30, 2023</div>
+            <h3 class="mt-2 text-lg font-semibold">A/B testing with limited traffic</h3>
+            <p class="mt-2 text-sm text-gray-600">Bayesian methods and practical alternatives when N is small.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">12 min read</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 42 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow card-hover" data-cat="design" data-aos="fade-up" data-aos-delay="1640">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=60" alt="Design 4" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <div class="post-meta text-xs">Design • Sep 15, 2023</div>
+            <h3 class="mt-2 text-lg font-semibold">Design critiques: rules for better feedback</h3>
+            <p class="mt-2 text-sm text-gray-600">How to structure critiques so they are psychological safe and outcome-focused.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-[--brand-dark] font-semibold">Read article →</a>
+              <div class="text-xs text-gray-500">6 min read</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- pagination / load more -->
+      <div class="mt-8 flex items-center justify-center gap-4">
+        <button id="loadMore" class="px-6 py-2 bg-[--brand-dark] text-[--brand-green] rounded-md">Load more</button>
+        <div class="text-sm text-gray-600">Page 1 of 5</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter CTA -->
+  <section id="newsletter" class="py-16 bg-[--brand-dark] text-[--brand-green]">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="bg-white rounded-xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-6 card-hover">
+        <div class="md:w-2/3">
+          <h3 class="text-2xl font-bold text-[--brand-dark]">Subscribe for weekly insights</h3>
+          <p class="mt-2 text-[--brand-dark]/80">Short, practical articles delivered every week — product, design and engineering.</p>
+        </div>
+        <form id="newsletterForm" class="flex gap-3 md:w-1/3">
+          <input type="email" id="newsEmail" placeholder="you@company.com" required class="w-full px-4 py-3 rounded border focus-outline" />
+          <button type="submit" class="px-4 py-3 bg-[--brand-dark] text-[--brand-green] rounded">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-12 bg-white">
+    <div class="mx-auto max-w-6xl px-6">
+      <h3 class="text-2xl font-bold mb-6 text-center">What readers say</h3>
+      <div class="flex gap-4 overflow-x-auto no-scrollbar py-4">
+        <blockquote class="min-w-[300px] bg-[--brand-green]/10 p-4 rounded-lg border">
+          <p class="italic">"Actionable, clear and to the point — our whole product team reads these posts."</p>
+          <footer class="mt-3 text-sm">— Priya R., CTO</footer>
+        </blockquote>
+
+        <blockquote class="min-w-[300px] bg-[--brand-green]/10 p-4 rounded-lg border">
+          <p class="italic">"Great balance of design and technical depth."</p>
+          <footer class="mt-3 text-sm">— Raj M., Founder</footer>
+        </blockquote>
+
+        <blockquote class="min-w-[300px] bg-[--brand-green]/10 p-4 rounded-lg border">
+          <p class="italic">"We used the onboarding checklist and cut 20% off time-to-value."</p>
+          <footer class="mt-3 text-sm">— Lata S., Head of Ops</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-12 bg-[#f7fff7]">
+    <div class="mx-auto max-w-6xl px-6">
+      <h3 class="text-2xl font-bold mb-6 text-center">FAQ</h3>
+      <div class="grid md:grid-cols-2 gap-4">
+        <details class="p-4 bg-white rounded-lg" open>
+          <summary class="font-semibold cursor-pointer">How often do you publish?</summary>
+          <div class="mt-2 text-gray-700">We publish 2–4 articles weekly — mix of tutorials, case studies and team writeups.</div>
+        </details>
+
+        <details class="p-4 bg-white rounded-lg">
+          <summary class="font-semibold cursor-pointer">Can I contribute?</summary>
+          <div class="mt-2 text-gray-700">Yes — we accept guest posts. Send a pitch to info@redescreation.in with a short outline.</div>
+        </details>
+
+        <details class="p-4 bg-white rounded-lg">
+          <summary class="font-semibold cursor-pointer">Are the templates free?</summary>
+          <div class="mt-2 text-gray-700">Most templates and checklists shared in articles are available freely in the post attachments.</div>
+        </details>
+
+        <details class="p-4 bg-white rounded-lg">
+          <summary class="font-semibold cursor-pointer">Do you provide consulting from the team?</summary>
+          <div class="mt-2 text-gray-700">Yes, reach out via the contact form for engagements and workshops.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-12 bg-white">
+    <div class="mx-auto max-w-6xl px-6">
+      <h3 class="text-2xl font-bold mb-4">Get in touch</h3>
+      <div class="grid md:grid-cols-2 gap-6">
+        <form id="contactForm" class="bg-[--brand-green]/5 p-6 rounded-xl">
+          <label class="block mb-3"><span class="text-sm">Name</span><input required class="mt-1 w-full p-3 rounded border focus-outline" placeholder="Your name"/></label>
+          <label class="block mb-3"><span class="text-sm">Email</span><input type="email" required class="mt-1 w-full p-3 rounded border focus-outline" placeholder="you@company.com"/></label>
+          <label class="block mb-3"><span class="text-sm">Message</span><textarea required class="mt-1 w-full p-3 rounded border focus-outline" rows="5" placeholder="Tell us about your project..."></textarea></label>
+          <div class="flex items-center gap-3"><button type="submit" class="px-4 py-2 bg-[--brand-dark] text-[--brand-green] rounded">Send Message</button><span class="text-sm text-gray-600">We reply within 48 hours.</span></div>
+        </form>
+
+        <div>
+          <h4 class="font-semibold">Office</h4>
+          <p class="text-sm text-gray-700 mt-2">Banguluru</p>
+          <p class="text-sm mt-1">Phone: <a class="text-[--brand-dark]" href="tel:+919676659153">+91 96766 59153</a></p>
+          <p class="text-sm mt-1">Email: <a class="text-[--brand-dark]" href="mailto:info@redescreation.in">info@redescreation.in</a></p>
+          <p class="text-sm mt-1">Domain: <a class="text-[--brand-dark]" href="https://www.redescreation.in">www.redescreation.in</a></p>
+
+          <div class="mt-4">
+            <iframe title="map" src="https://maps.google.com/maps?q=Bengaluru&t=&z=13&ie=UTF8&iwloc=&output=embed" class="w-full h-48 border rounded"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="text-white font-semibold mb-4">RedesTech</h3>
+        <p>Innovating technology for the future.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+        <ul class="space-y-2">
+          <li><a href="index.html" class="hover:underline">Home</a></li>
+          <li><a href="products.html" class="hover:underline">Products</a></li>
+          <li><a href="about.html" class="hover:underline">About</a></li>
+          <li><a href="contact.html" class="hover:underline">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Resources</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:underline">Privacy Policy</a></li>
+          <li><a href="#" class="hover:underline">Terms of Service</a></li>
+          <li><a href="#" class="hover:underline">Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Follow Us</h4>
+        <div class="flex space-x-4">
+          <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" class="w-6 h-6"></a>
+          <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter" class="w-6 h-6"></a>
+          <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733561.png" alt="LinkedIn" class="w-6 h-6"></a>
+        </div>
+      </div> 
+    </div>
+    <div class="text-center text-gray-500 mt-8">&copy; 2025 RedesTech. All rights reserved.</div>
+  </footer>
+
+  <!-- scripts -->
+  <script>
+    // init AOS
+    if (window.AOS) AOS.init({ duration: 700, once: true });
+
+    // Mobile panel toggle
+    const openMobile = document.getElementById('openMobile');
+    const closeMobile = document.getElementById('closeMobile');
+    const mobilePanel = document.getElementById('mobilePanel');
+    const mobileBackdrop = document.getElementById('mobileBackdrop');
+
+    function showMobile() {
+      mobilePanel.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function hideMobile() {
+      mobilePanel.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    openMobile && openMobile.addEventListener('click', showMobile);
+    closeMobile && closeMobile.addEventListener('click', hideMobile);
+    mobileBackdrop && mobileBackdrop.addEventListener('click', hideMobile);
+
+    // filters
+    const filters = document.querySelectorAll('.filter');
+    const cards = Array.from(document.querySelectorAll('#grid article'));
+    filters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.getAttribute('data-filter');
+        filters.forEach(b => b.classList.remove('bg-[--brand-dark]','text-[--brand-green]'));
+        btn.classList.add('bg-[--brand-dark]','text-[--brand-green]');
+        cards.forEach(card => {
+          const cat = card.getAttribute('data-cat') || '';
+          if(f === '*' || f === cat) {
+            card.style.display = '';
+            // re-trigger AOS fallback
+            card.classList.remove('fade-up'); void card.offsetWidth; card.classList.add('fade-up'); setTimeout(()=>card.classList.add('in'),20);
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // load more: simple demo duplicates first 6 cards to append
+    document.getElementById('loadMore').addEventListener('click', () => {
+      const container = document.getElementById('grid');
+      const children = Array.from(container.children).slice(0,6);
+      children.forEach((c, i) => {
+        const clone = c.cloneNode(true);
+        clone.removeAttribute('data-aos'); // avoid duplicates causing AOS issues
+        container.appendChild(clone);
+      });
+      // small smooth scroll to newly added content
+      const last = container.lastElementChild;
+      if(last) last.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // newsletter form demo
+    const newsletterForm = document.getElementById('newsletterForm');
+    newsletterForm && newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('newsEmail').value;
+      if(!email){ alert('Please provide an email'); return; }
+      newsletterForm.querySelector('button').disabled = true;
+      newsletterForm.querySelector('button').textContent = 'Subscribing...';
+      setTimeout(()=>{ alert('Thanks — you are subscribed (demo)'); newsletterForm.reset(); newsletterForm.querySelector('button').disabled=false; newsletterForm.querySelector('button').textContent='Subscribe'; }, 900);
+    });
+
+    // contact form demo
+    const contactForm = document.getElementById('contactForm');
+    contactForm && contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thanks — message queued (demo).');
+      contactForm.reset();
+    }); 
+
+    // ensure images lazy loading attribute
+    document.querySelectorAll('img').forEach(img => { if(!img.hasAttribute('loading')) img.setAttribute('loading','lazy'); });
+
+    // simple AOS fallback: add .in when in viewport for .fade-up
+    const fallback = document.querySelectorAll('.fade-up');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12 });
+    fallback.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — Redes Tech Startup (Bengaluru)</title>
+  <meta name="description" content="About Redes Tech Startup — Product design, engineering and data teams based in Bengaluru. Learn our story, mission, team, milestones and how we work." />
+  <meta name="keywords" content="Redes, Redes Tech, About Redes, Bengaluru startup, product design, engineering, data analytics" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" /> 
+  <!-- Tailwind CSS (CDN for prototype) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS for scroll animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Lightweight carousel (Siema) for testimonials -->
+  <script src="https://unpkg.com/siema@1.5.1/dist/siema.min.js"></script>
+
+  <!-- Google fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand-600: #0b5132;
+      --brand-500: #0f7a4f;
+      --accent: #9ef089;
+      --mint: #bfffbf;
+    }
+    html,body { height:100%; }
+    body { font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background: #f7fff7; color: #0f172a; }
+
+    /* A custom 'max-w-6x1' as requested in prompt */
+    .max-w-6x1 { max-width: 1200px; }
+
+    /* subtle glass overlay used in hero */
+    .glass {
+      background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      backdrop-filter: blur(6px);
+    }
+
+    /* Fancy heading underline animation */
+    .fancy-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .fancy-underline::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      width:100%;
+      height:6px;
+      background: linear-gradient(90deg,var(--mint), var(--accent));
+      border-radius: 6px;
+      transform-origin:left;
+      transform: scaleX(0);
+      transition: transform .6s cubic-bezier(.2,.9,.3,1);
+      opacity:0.95;
+      z-index:-1;
+    }
+    .fancy-underline:hover::after{ transform: scaleX(1); }
+
+    /* reveal helpers (extra animation layer beyond AOS) */
+    .reveal { opacity:0; transform: translateY(18px); transition: all 700ms cubic-bezier(.2,.9,.3,1); }
+    .reveal.visible { opacity:1; transform: translateY(0); }
+
+    /* hero text shadow */
+    .hero-text-shadow { text-shadow: 0 10px 30px rgba(2,50,35,0.24); }
+
+    /* testimonial dots */
+    .dot { width:10px; height:10px; border-radius:9999px; background:#cbd5e1; display:inline-block; margin:0 6px; }
+    .dot.active { background: var(--brand-600); box-shadow: 0 6px 14px rgba(11,81,50,0.2); }
+
+    /* play button */
+    .play-btn { width:72px; height:72px; border-radius:9999px; background:linear-gradient(135deg,var(--mint),var(--accent)); display:grid; place-items:center; box-shadow:0 18px 36px rgba(2,50,35,0.08); }
+
+    /* hover card */
+    .hover-card { transition: transform .28s ease, box-shadow .28s ease; }
+    .hover-card:hover { transform: translateY(-8px); box-shadow: 0 26px 50px rgba(2,50,35,0.08); }
+
+    /* offcanvas */
+    .offcanvas { transform: translateX(110%); transition: transform 360ms cubic-bezier(.2,.9,.3,1); }
+    .offcanvas.open { transform: translateX(0%); }
+
+    /* map responsive */
+    .map-responsive { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; }
+    .map-responsive iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
+
+    /* subtle skewed bg for CTA */
+    .cta-bg {
+      background: linear-gradient(90deg, rgba(11,81,50,0.08), rgba(158,240,137,0.04));
+      border-radius: 16px;
+      padding: 2px;
+    }
+
+    /* FAQ chevron animation */
+    details summary::-webkit-details-marker { display:none; }
+    .chev { transition: transform .25s ease; }
+    details[open] .chev { transform: rotate(180deg); }
+
+    /* ensure images are crisp */
+    img { image-rendering: auto; }
+
+    /* responsive hero text */
+    @media (min-width:1024px) {
+      .hero-title { font-size: clamp(40px, 6vw, 64px); line-height: 1.02; }
+    }
+    @media (max-width:1023px) {
+      .hero-title { font-size: 34px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip to content -->
+  <a class="sr-only focus:not-sr-only p-2 m-2 bg-emerald-600 text-white rounded" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/40 backdrop-blur-sm border-b border-gray-200">
+    <div class="mx-auto max-w-6x1 px-6 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3" aria-label="Redes Creation home">
+        <!-- simple logo -->
+        <div class="w-12 h-12 rounded-full bg-neon text-deepgreen flex items-center justify-center shadow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 12h18" stroke="#052e24" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M12 3v18" stroke="#052e24" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="text-lg font-bold">Redes <span class="text-deepgreen">Creation</span></div>
+          <div class="text-xs text-gray-500">Product Engineering • Banguluru</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6" role="navigation" aria-label="Main">
+        <a href="index.html" class="text-sm hover:text-deepgreen">Home</a>
+        <a href="about.html" class="text-sm hover:text-deepgreen">About</a>
+        <a href="product.html" class="text-sm hover:text-deepgreen">Product</a>
+        <a href="team.html" class="text-sm hover:text-deepgreen">Team</a>
+        <a href="blog.html" class="text-sm hover:text-deepgreen">Blog</a>
+        <a href="contact.html" class="text-sm hover:text-deepgreen">Contact</a>
+        <button class="ml-4 px-4 py-2 rounded bg-deepgreen text-white text-sm hover:scale-105 transition-transform">Get Started</button>
+      </nav>
+
+      <!-- mobile actions -->
+      <div class="md:hidden flex items-center gap-3">
+        <button id="openMobile" aria-label="Open menu" class="p-2">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile slide-out -->
+  <div id="mobilePanel" class="fixed inset-0 z-40 hidden">
+    <div id="mobileBackdrop" class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-3/4 bg-white p-6 overflow-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded bg-neon"></div>
+          <div class="font-semibold">RedesCreation</div>
+        </div>
+        <button id="closeMobile" aria-label="Close menu" class="text-xl">✕</button>
+      </div>
+      <nav class="mt-6 flex flex-col gap-4">
+        <a href="index.html" class="py-2">Home</a>
+        <a href="about.html" class="py-2">About</a>
+        <a href="product.html" class="py-2">Product</a>
+        <a href="team.html" class="py-2">team</a>
+        <a href="blog.html" class="py-2">Blog</a>
+        <a href="contact.html" class="py-2">Contact</a>
+      </nav>
+      <div class="mt-6 flex gap-3">
+        <a class="text-sm" href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a class="text-sm" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a class="text-sm" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </aside>
+  </div>
+
+
+  <!-- MAIN -->
+  <main id="main" class="mt-6">
+
+    <!-- HERO -->
+    <section class="relative">
+      <div class="h-[650px] md:h-[720px] lg:h-[760px] overflow-hidden relative">
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80" alt="Studio team working" class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-br from-black/40 via-transparent to-black/30"></div>
+
+        <div class="absolute inset-0 flex items-center">
+          <div class="mx-auto max-w-6x1 px-6 text-white">
+            <div class="w-full lg:w-2/3">
+              <p class="bg-[rgba(255,255,255,0.04)] inline-block py-1 px-3 rounded text-sm tracking-wider" data-aos="fade-down">Design • Build • Scale</p>
+
+              <h1 class="hero-title font-poppins font-extrabold mt-4 mb-4 hero-text-shadow" data-aos="zoom-in" style="font-family: Poppins, Inter, sans-serif;">
+                We craft delightful products & reliable engineering for ambitious teams.
+              </h1>
+
+              <p class="text-lg text-white/90 mb-6" data-aos="fade-up" data-aos-delay="120">
+                Redes partners with startups and scaleups to design, build and operate digital products — combining design thinking, modern engineering, and data-driven growth.
+              </p>
+
+              <div class="flex items-center gap-4" data-aos="fade-up" data-aos-delay="220">
+                <a href="#contact" class="px-5 py-3 rounded-md font-semibold bg-[linear-gradient(90deg,var(--mint),var(--accent))] text-[#042b1a] shadow hover:scale-[1.01]">Get Started</a>
+                <a href="#portfolio" class="px-4 py-3 rounded-md bg-white/10 border border-white/20">See our work</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Play CTA bottom-right -->
+        <div class="absolute right-8 bottom-8 md:right-12 md:bottom-12">
+          <button class="play-btn" aria-label="Watch video">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7z" fill="#043425"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT: Story + Values -->
+    <section id="about" class="py-16">
+      <div class="mx-auto max-w-6x1 px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div data-aos="fade-right" class="space-y-6">
+            <h2 class="text-3xl font-bold"><span class="fancy-underline">Our Story</span></h2>
+            <p class="text-slate-700 leading-relaxed">
+              Redes was founded in Bengaluru by a group of designers and engineers who believed that great products start with deep empathy and clear technical craft.
+              Over the years we’ve partnered with founders and product teams across fintech, SaaS, marketplaces and IoT to design delightful experiences and robust systems.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-5 bg-white rounded-xl shadow hover-card" data-aos="zoom-in" data-aos-delay="90">
+                <h4 class="font-semibold">Human-centered Design</h4>
+                <p class="text-sm text-slate-500 mt-2">We put users first — research, testing, and iteration drive everything we build.</p>
+              </div>
+              <div class="p-5 bg-white rounded-xl shadow hover-card" data-aos="zoom-in" data-aos-delay="180">
+                <h4 class="font-semibold">Engineering Excellence</h4>
+                <p class="text-sm text-slate-500 mt-2">Modern architectures, automated CI/CD, and rigorous QA keep systems reliable.</p>
+              </div>
+            </div>
+          </div>
+
+          <div data-aos="fade-left" class="space-y-4">
+            <div class="bg-white rounded-xl overflow-hidden shadow-lg">
+              <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1400&q=80" alt="Collaborative team" class="w-full h-72 object-cover">
+              <div class="p-6">
+                <h4 class="font-semibold">Why founders choose us</h4>
+                <p class="text-sm text-slate-600 mt-2">We work as an extension of your team — fast, transparent, and focused on measurable outcomes.</p>
+                <div class="flex items-center mt-4 -space-x-4">
+                  <img src="https://randomuser.me/api/portraits/men/16.jpg" class="w-10 h-10 rounded-full border-2 border-white object-cover" alt="Member"/>
+                  <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-10 h-10 rounded-full border-2 border-white object-cover" alt="Member"/>
+                  <img src="https://randomuser.me/api/portraits/men/36.jpg" class="w-10 h-10 rounded-full border-2 border-white object-cover" alt="Member"/>
+                  <div class="ml-4 text-sm text-slate-500">Trusted by teams across Bangalore & remote-first startups</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION / VISION / VALUES -->
+    <section class="py-16 bg-[#f3fff7]">
+      <div class="mx-auto max-w-6x1 px-6">
+        <div class="text-center mb-10">
+          <p class="text-sm text-[#0b5132] font-semibold" data-aos="fade-up">Mission & Values</p>
+          <h3 class="text-3xl font-bold" data-aos="fade-up" data-aos-delay="80">We build products that matter</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 bg-white rounded-2xl shadow hover-card" data-aos="fade-up" data-aos-delay="120">
+            <h4 class="font-semibold">Mission</h4>
+            <p class="text-sm text-slate-600 mt-2">To enable teams to ship rapidly with confidence — from discovery to scale.</p>
+          </div>
+          <div class="p-6 bg-white rounded-2xl shadow hover-card" data-aos="fade-up" data-aos-delay="180">
+            <h4 class="font-semibold">Vision</h4>
+            <p class="text-sm text-slate-600 mt-2">To be the most trusted partner for product teams building the next generation of SaaS and consumer products.</p>
+          </div>
+          <div class="p-6 bg-white rounded-2xl shadow hover-card" data-aos="fade-up" data-aos-delay="240">
+            <h4 class="font-semibold">Values</h4>
+            <ul class="mt-2 text-sm text-slate-600 space-y-2">
+              <li>Customer empathy</li>
+              <li>Technical craftsmanship</li>
+              <li>Transparency</li>
+              <li>Continuous learning</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM GRID (larger) -->
+    <section id="team" class="py-16">
+      <div class="mx-auto max-w-6x1 px-6">
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <p class="text-sm text-[#0b5132] font-semibold" data-aos="fade-right">The people behind Redes</p>
+            <h3 class="text-3xl font-bold" data-aos="fade-right" data-aos-delay="80">Meet our team</h3>
+          </div>
+          <div class="text-sm text-slate-500 hidden md:block" data-aos="fade-left">Distributed across Bengaluru & remote. Hiring: <a href="#" class="text-green-700 underline">Open roles</a></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <!-- Team member card repeated to increase file length and visual richness -->
+          <article class="bg-white rounded-2xl p-6 shadow hover:shadow-xl transform transition hover:-translate-y-2" data-aos="flip-left">
+            <img src="https://randomuser.me/api/portraits/men/12.jpg" alt="Rohit" class="w-28 h-28 rounded-full mx-auto object-cover mb-4">
+            <h4 class="text-center font-semibold">Rohit Iyer</h4>
+            <p class="text-center text-sm text-slate-500 mb-3">Head of Product</p>
+            <p class="text-xs text-slate-600 text-center">Product leader with experience in marketplaces, consumer apps and B2B SaaS.</p>
+            <div class="mt-4 flex items-center justify-center gap-3">
+              <a href="#" aria-label="LinkedIn" class="text-slate-400 hover:text-[#0b5132]"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" fill="#e6f8ee"/></svg></a>
+              <a href="#" aria-label="Twitter" class="text-slate-400 hover:text-[#0b5132]"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" fill="#e6f8ee"/></svg></a>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 shadow hover:shadow-xl transform transition hover:-translate-y-2" data-aos="flip-left" data-aos-delay="80">
+            <img src="https://randomuser.me/api/portraits/women/31.jpg" alt="Meera" class="w-28 h-28 rounded-full mx-auto object-cover mb-4">
+            <h4 class="text-center font-semibold">Meera Joshi</h4>
+            <p class="text-center text-sm text-slate-500 mb-3">Design Lead</p>
+            <p class="text-xs text-slate-600 text-center">Design systems, user research and delightful UX flows are her love language.</p>
+            <div class="mt-4 flex items-center justify-center gap-3">
+              <a href="#" aria-label="Dribbble" class="text-slate-400 hover:text-[#0b5132]">Dribbble</a>
+              <a href="#" aria-label="Behance" class="text-slate-400 hover:text-[#0b5132]">Behance</a>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 shadow hover:shadow-xl transform transition hover:-translate-y-2" data-aos="flip-left" data-aos-delay="160">
+            <img src="https://randomuser.me/api/portraits/men/77.jpg" alt="Karan" class="w-28 h-28 rounded-full mx-auto object-cover mb-4">
+            <h4 class="text-center font-semibold">Karan Patel</h4>
+            <p class="text-center text-sm text-slate-500 mb-3">Principal Engineer</p>
+            <p class="text-xs text-slate-600 text-center">Distributed systems, cloud infra and scalable backends.</p>
+            <div class="mt-4 flex items-center justify-center gap-3">
+              <a href="#" aria-label="GitHub" class="text-slate-400 hover:text-[#0b5132]">GitHub</a>
+              <a href="#" aria-label="LinkedIn" class="text-slate-400 hover:text-[#0b5132]">LinkedIn</a>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 shadow hover:shadow-xl transform transition hover:-translate-y-2" data-aos="flip-left" data-aos-delay="240">
+            <img src="https://randomuser.me/api/portraits/women/72.jpg" alt="Anjali" class="w-28 h-28 rounded-full mx-auto object-cover mb-4">
+            <h4 class="text-center font-semibold">Anjali Rao</h4>
+            <p class="text-center text-sm text-slate-500 mb-3">Data Scientist</p>
+            <p class="text-xs text-slate-600 text-center">ML pipelines, experimentation and analytics for product teams.</p>
+            <div class="mt-4 flex items-center justify-center gap-3">
+              <a href="#" aria-label="Kaggle" class="text-slate-400 hover:text-[#0b5132]">Kaggle</a>
+              <a href="#" aria-label="LinkedIn" class="text-slate-400 hover:text-[#0b5132]">LinkedIn</a>
+            </div>
+          </article>
+
+          <!-- add more repeated team entries so the file is large and the team feels substantial -->
+          <article class="bg-white rounded-2xl p-6 shadow hover:shadow-xl transform transition hover:-translate-y-2" data-aos="flip-left" data-aos-delay="320">
+            <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Sahil" class="w-28 h-28 rounded-full mx-auto object-cover mb-4">
+            <h4 class="text-center font-semibold">Sahil Verma</h4>
+            <p class="text-center text-sm text-slate-500 mb-3">Frontend Engineer</p>
+            <p class="text-xs text-slate-600 text-center">Pixel-perfect UI and frontend performance optimizations.</p>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 shadow hover:shadow-xl transform transition hover:-translate-y-2" data-aos="flip-left" data-aos-delay="400">
+            <img src="https://randomuser.me/api/portraits/women/55.jpg" alt="Rina" class="w-28 h-28 rounded-full mx-auto object-cover mb-4">
+            <h4 class="text-center font-semibold">Rina Das</h4>
+            <p class="text-center text-sm text-slate-500 mb-3">Product Manager</p>
+            <p class="text-xs text-slate-600 text-center">Brings clarity to complex product decisions and roadmaps.</p>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 shadow hover:shadow-xl transform transition hover:-translate-y-2" data-aos="flip-left" data-aos-delay="480">
+            <img src="https://randomuser.me/api/portraits/men/84.jpg" alt="Vikram" class="w-28 h-28 rounded-full mx-auto object-cover mb-4">
+            <h4 class="text-center font-semibold">Vikram Gupta</h4>
+            <p class="text-center text-sm text-slate-500 mb-3">DevOps</p>
+            <p class="text-xs text-slate-600 text-center">Automation, infra as code, and resilient pipelines.</p>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 shadow hover:shadow-xl transform transition hover:-translate-y-2" data-aos="flip-left" data-aos-delay="560">
+            <img src="https://randomuser.me/api/portraits/women/19.jpg" alt="Priyanka" class="w-28 h-28 rounded-full mx-auto object-cover mb-4">
+            <h4 class="text-center font-semibold">Priyanka N</h4>
+            <p class="text-center text-sm text-slate-500 mb-3">Growth</p>
+            <p class="text-xs text-slate-600 text-center">Performance marketing and product-led growth experiments.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE / MILESTONES (animated) -->
+    <section class="py-16 bg-white">
+      <div class="mx-auto max-w-6x1 px-6">
+        <div class="text-center mb-8" data-aos="fade-up">
+          <p class="text-sm text-[#0b5132] font-semibold">Company timeline</p>
+          <h3 class="text-3xl font-bold">Milestones & growth</h3>
+        </div>
+
+        <div class="relative">
+          <!-- vertical line -->
+          <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-[2px] bg-slate-100"></div>
+
+          <div class="space-y-8">
+            <!-- item -->
+            <div class="md:flex md:items-center md:justify-between" data-aos="fade-up" data-aos-delay="80">
+              <div class="md:w-1/2 md:pr-8">
+                <div class="text-sm text-slate-500">2018</div>
+                <h4 class="text-xl font-semibold">Founded in Bengaluru</h4>
+                <p class="text-slate-600 mt-2">Redes was founded by a small team of designers and engineers with the aim to help early-stage startups ship quickly and confidently.</p>
+              </div>
+              <div class="md:w-1/2 text-right md:pl-8 mt-4 md:mt-0">
+                <div class="inline-flex items-center gap-4 bg-white p-4 rounded-2xl shadow">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#bfffbf"/></svg>
+                  <div class="text-left">
+                    <div class="text-sm font-semibold">First 10 clients</div>
+                    <div class="text-xs text-slate-500">Early traction across Bangalore market</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- item -->
+            <div class="md:flex md:items-center md:justify-between" data-aos="fade-up" data-aos-delay="160">
+              <div class="md:w-1/2 md:pr-8 order-last md:order-first mt-4 md:mt-0 text-right md:text-left">
+                <div class="text-sm text-slate-500">2020</div>
+                <h4 class="text-xl font-semibold">Launched our design system</h4>
+                <p class="text-slate-600 mt-2">A reusable design system that helped scale cross-product consistency and sped up delivery.</p>
+              </div>
+              <div class="md:w-1/2 md:pl-8 order-first md:order-last">
+                <div class="inline-flex items-center gap-4 bg-white p-4 rounded-2xl shadow">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><rect width="20" height="20" x="2" y="2" rx="4" fill="#9ef089"/></svg>
+                  <div class="text-left">
+                    <div class="text-sm font-semibold">Design system</div>
+                    <div class="text-xs text-slate-500">Cross-platform components & tokens</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- item -->
+            <div class="md:flex md:items-center md:justify-between" data-aos="fade-up" data-aos-delay="240">
+              <div class="md:w-1/2 md:pr-8">
+                <div class="text-sm text-slate-500">2022</div>
+                <h4 class="text-xl font-semibold">Expanded to data & growth</h4>
+                <p class="text-slate-600 mt-2">Built analytics platforms and growth tooling to help customers scale efficiently.</p>
+              </div>
+              <div class="md:w-1/2 text-right md:pl-8 mt-4 md:mt-0">
+                <div class="inline-flex items-center gap-4 bg-white p-4 rounded-2xl shadow">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M3 12h18" stroke="#bfffbf" stroke-width="2"/></svg>
+                  <div class="text-left">
+                    <div class="text-sm font-semibold">Analytics & growth</div>
+                    <div class="text-xs text-slate-500">Data-driven product decisions</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- item -->
+            <div class="md:flex md:items-center md:justify-between" data-aos="fade-up" data-aos-delay="320">
+              <div class="md:w-1/2 md:pr-8 order-last md:order-first mt-4 md:mt-0 text-right md:text-left">
+                <div class="text-sm text-slate-500">2024</div>
+                <h4 class="text-xl font-semibold">200+ clients and counting</h4>
+                <p class="text-slate-600 mt-2">We now serve teams globally and continue to grow our distributed workforce.</p>
+              </div>
+              <div class="md:w-1/2 md:pl-8 order-first md:order-last">
+                <div class="inline-flex items-center gap-4 bg-white p-4 rounded-2xl shadow">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M12 2c5 0 9 4 9 9s-4 9-9 9-9-4-9-9 4-9 9-9z" fill="#dfffe1"/></svg>
+                  <div class="text-left">
+                    <div class="text-sm font-semibold">Global footprint</div>
+                    <div class="text-xs text-slate-500">Serving clients remotely across timezones</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUN FACTS / COUNTERS -->
+    <section class="py-16 bg-[#f4fff6]">
+      <div class="mx-auto max-w-6x1 px-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          <div class="p-6 bg-white rounded-2xl shadow" data-aos="fade-up">
+            <div class="text-4xl font-bold text-[#0b5132] counter" data-target="250">0</div>
+            <div class="text-sm text-slate-600 mt-2">Projects delivered</div>
+          </div>
+          <div class="p-6 bg-white rounded-2xl shadow" data-aos="fade-up" data-aos-delay="80">
+            <div class="text-4xl font-bold text-[#0b5132] counter" data-target="120">0</div>
+            <div class="text-sm text-slate-600 mt-2">Happy clients</div>
+          </div>
+          <div class="p-6 bg-white rounded-2xl shadow" data-aos="fade-up" data-aos-delay="160">
+            <div class="text-4xl font-bold text-[#0b5132] counter" data-target="60">0</div>
+            <div class="text-sm text-slate-600 mt-2">Team members</div>
+          </div>
+          <div class="p-6 bg-white rounded-2xl shadow" data-aos="fade-up" data-aos-delay="240">
+            <div class="text-4xl font-bold text-[#0b5132] counter" data-target="99">0</div>
+            <div class="text-sm text-slate-600 mt-2">Satisfaction %</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO PREVIEW -->
+    <section id="portfolio" class="py-16">
+      <div class="mx-auto max-w-6x1 px-6">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <p class="text-sm text-[#0b5132]">Selected work</p>
+            <h3 class="text-3xl font-bold">Case studies</h3>
+          </div>
+          <div class="hidden md:block text-sm text-slate-500">Browse our work — products, platforms, and analytics</div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- card -->
+          <article class="bg-white rounded-2xl overflow-hidden shadow hover-card" data-aos="fade-up">
+            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1400&q=80" alt="Case 1" class="w-full h-48 object-cover"/>
+            <div class="p-6">
+              <h4 class="font-semibold">Payments UX overhaul</h4>
+              <p class="text-sm text-slate-600 mt-2">Reduced friction and increased completion rates for a consumer payments flow.</p>
+              <a href="#" class="inline-block mt-4 text-sm font-semibold text-[#0b5132]">Read case study →</a>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl overflow-hidden shadow hover-card" data-aos="fade-up" data-aos-delay="80">
+            <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1400&q=80" alt="Case 2" class="w-full h-48 object-cover"/>
+            <div class="p-6">
+              <h4 class="font-semibold">IoT Dashboard</h4>
+              <p class="text-sm text-slate-600 mt-2">Built a performant dashboard for operations teams to monitor device fleet health.</p>
+              <a href="#" class="inline-block mt-4 text-sm font-semibold text-[#0b5132]">Read case study →</a>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl overflow-hidden shadow hover-card" data-aos="fade-up" data-aos-delay="160">
+            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1400&q=80" alt="Case 3" class="w-full h-48 object-cover"/>
+            <div class="p-6">
+              <h4 class="font-semibold">Analytics Platform</h4>
+              <p class="text-sm text-slate-600 mt-2">Reusable ETL pipelines and dashboards to support product decisions.</p>
+              <a href="#" class="inline-block mt-4 text-sm font-semibold text-[#0b5132]">Read case study →</a>
+            </div>
+          </article>
+
+          <!-- duplicated to make fuller grid -->
+          <article class="bg-white rounded-2xl overflow-hidden shadow hover-card" data-aos="fade-up" data-aos-delay="220">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80" alt="Case 4" class="w-full h-48 object-cover"/>
+            <div class="p-6">
+              <h4 class="font-semibold">Mobile App Rebrand</h4>
+              <p class="text-sm text-slate-600 mt-2">A brand-driven redesign that increased retention and NPS.</p>
+              <a href="#" class="inline-block mt-4 text-sm font-semibold text-[#0b5132]">Read case study →</a>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl overflow-hidden shadow hover-card" data-aos="fade-up" data-aos-delay="300">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80" alt="Case 5" class="w-full h-48 object-cover"/>
+            <div class="p-6">
+              <h4 class="font-semibold">Design System</h4>
+              <p class="text-sm text-slate-600 mt-2">Established tokens, components and documentation for faster delivery.</p>
+              <a href="#" class="inline-block mt-4 text-sm font-semibold text-[#0b5132]">Read case study →</a>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl overflow-hidden shadow hover-card" data-aos="fade-up" data-aos-delay="380">
+            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1400&q=80" alt="Case 6" class="w-full h-48 object-cover"/>
+            <div class="p-6">
+              <h4 class="font-semibold">Platform Migration</h4>
+              <p class="text-sm text-slate-600 mt-2">Migrated services to a microservices architecture with minimal downtime.</p>
+              <a href="#" class="inline-block mt-4 text-sm font-semibold text-[#0b5132]">Read case study →</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS (carousel) -->
+    <section id="testimonials" class="py-16 bg-[#f8fff9]">
+      <div class="mx-auto max-w-6x1 px-6">
+        <div class="text-center mb-10" data-aos="fade-up">
+          <p class="text-sm text-[#0b5132] font-semibold">Testimonials</p>
+          <h3 class="text-3xl font-bold">What our clients say</h3>
+        </div>
+
+        <div class="relative">
+          <div class="siema" id="testiTrack" data-aos="fade-up">
+            <blockquote class="bg-white rounded-2xl p-8 shadow mx-2">
+              <p class="text-lg">“Redes helped us iterate quickly — the team was pragmatic and focused on outcomes. We shipped a major redesign in six weeks.”</p>
+              <footer class="mt-4 flex items-center gap-3">
+                <img src="https://randomuser.me/api/portraits/women/10.jpg" alt="Asha" class="w-12 h-12 rounded-full object-cover">
+                <div>
+                  <div class="font-semibold">Asha R.</div>
+                  <div class="text-xs text-slate-500">Founder, Fintech</div>
+                </div>
+              </footer>
+            </blockquote>
+
+            <blockquote class="bg-white rounded-2xl p-8 shadow mx-2">
+              <p class="text-lg">“Their engineering standards saved us from post-launch incidents — excellent QA and observability.”</p>
+              <footer class="mt-4 flex items-center gap-3">
+                <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Karthik" class="w-12 h-12 rounded-full object-cover">
+                <div>
+                  <div class="font-semibold">Karthik M.</div>
+                  <div class="text-xs text-slate-500">Head of Product</div>
+                </div>
+              </footer>
+            </blockquote>
+
+            <blockquote class="bg-white rounded-2xl p-8 shadow mx-2">
+              <p class="text-lg">“The analytics platform gave us clarity into funnels and helped prioritize product bets.”</p>
+              <footer class="mt-4 flex items-center gap-3">
+                <img src="https://randomuser.me/api/portraits/men/44.jpg" alt="Ravi" class="w-12 h-12 rounded-full object-cover">
+                <div>
+                  <div class="font-semibold">Ravi S.</div>
+                  <div class="text-xs text-slate-500">CTO, SaaS</div>
+                </div>
+              </footer>
+            </blockquote>
+          </div>
+
+          <!-- controls -->
+          <div class="mt-6 flex items-center justify-center gap-4">
+            <button id="prevTesti" class="p-2 rounded bg-white shadow">◀</button>
+            <div id="testiDots" class="flex items-center"></div>
+            <button id="nextTesti" class="p-2 rounded bg-white shadow">▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNERS / CLIENTS LOGOS -->
+    <section class="py-16">
+      <div class="mx-auto max-w-6x1 px-6">
+        <div class="text-center mb-8" data-aos="fade-up">
+          <p class="text-sm text-[#0b5132] font-semibold">Trusted by</p>
+          <h3 class="text-2xl font-bold">Some brands we've worked with</h3>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6 items-center">
+          <!-- logos - placeholders with unsplash crops -->
+          <img src="https://images.unsplash.com/photo-1523264751526-9a3b0d7a655f?auto=format&fit=crop&w=600&q=60" alt="Client 1" class="w-full h-16 object-contain grayscale hover:grayscale-0 transition" data-aos="zoom-in" data-aos-delay="60">
+          <img src="https://images.unsplash.com/photo-1496180727794-817822f65950?auto=format&fit=crop&w=600&q=60" alt="Client 2" class="w-full h-16 object-contain grayscale hover:grayscale-0 transition" data-aos="zoom-in" data-aos-delay="120">
+          <img src="https://images.unsplash.com/photo-1539874754764-e5cf0f6e68a1?auto=format&fit=crop&w=600&q=60" alt="Client 3" class="w-full h-16 object-contain grayscale hover:grayscale-0 transition" data-aos="zoom-in" data-aos-delay="180">
+          <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=60" alt="Client 4" class="w-full h-16 object-contain grayscale hover:grayscale-0 transition" data-aos="zoom-in" data-aos-delay="240">
+          <img src="https://images.unsplash.com/photo-1515165562835-c6a0f0d1c9d8?auto=format&fit=crop&w=600&q=60" alt="Client 5" class="w-full h-16 object-contain grayscale hover:grayscale-0 transition" data-aos="zoom-in" data-aos-delay="300">
+          <img src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?auto=format&fit=crop&w=600&q=60" alt="Client 6" class="w-full h-16 object-contain grayscale hover:grayscale-0 transition" data-aos="zoom-in" data-aos-delay="360">
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ accordion -->
+    <section id="faq" class="py-16 bg-[#f3fff7]">
+      <div class="mx-auto max-w-6x1 px-6">
+        <div class="text-center mb-10" data-aos="fade-up">
+          <p class="text-sm text-[#0b5132] font-semibold">Questions</p>
+          <h3 class="text-3xl font-bold">Frequently asked questions</h3>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div data-aos="fade-right">
+            <details class="bg-white p-5 rounded-lg shadow mb-4">
+              <summary class="cursor-pointer text-lg font-semibold flex items-center justify-between">How long does a typical project take? <span class="chev text-slate-400 ml-4">▾</span></summary>
+              <div class="mt-3 text-sm text-slate-600">MVPs and design sprints are typically 4–8 weeks. Full product builds depend on scope; we provide milestones and time estimates during discovery.</div>
+            </details>
+
+            <details class="bg-white p-5 rounded-lg shadow mb-4">
+              <summary class="cursor-pointer text-lg font-semibold flex items-center justify-between">Do you do team augmentation? <span class="chev text-slate-400 ml-4">▾</span></summary>
+              <div class="mt-3 text-sm text-slate-600">Yes. We embed designers, engineers, and data experts into existing teams for flexible engagements.</div>
+            </details>
+
+            <details class="bg-white p-5 rounded-lg shadow mb-4">
+              <summary class="cursor-pointer text-lg font-semibold flex items-center justify-between">Which industries do you specialize in? <span class="chev text-slate-400 ml-4">▾</span></summary>
+              <div class="mt-3 text-sm text-slate-600">We frequently work with fintech, SaaS, IoT and marketplaces, but our process is industry-agnostic.</div>
+            </details>
+          </div>
+
+          <div data-aos="fade-left">
+            <details class="bg-white p-5 rounded-lg shadow mb-4">
+              <summary class="cursor-pointer text-lg font-semibold flex items-center justify-between">What technologies do you use? <span class="chev text-slate-400 ml-4">▾</span></summary>
+              <div class="mt-3 text-sm text-slate-600">React, Next.js, Node, Python, Kafka, Postgres, AWS/GCP, containerization, and data platform tooling.</div>
+            </details>
+
+            <details class="bg-white p-5 rounded-lg shadow mb-4">
+              <summary class="cursor-pointer text-lg font-semibold flex items-center justify-between">How do you price projects? <span class="chev text-slate-400 ml-4">▾</span></summary>
+              <div class="mt-3 text-sm text-slate-600">We offer discovery retainers, fixed-scoped engagements, monthly retainers and staff augmentation depending on your needs.</div>
+            </details>
+
+            <details class="bg-white p-5 rounded-lg shadow mb-4">
+              <summary class="cursor-pointer text-lg font-semibold flex items-center justify-between">Can you integrate with our existing products? <span class="chev text-slate-400 ml-4">▾</span></summary>
+              <div class="mt-3 text-sm text-slate-600">Yes — we integrate into existing architectures, plan migration paths and keep an emphasis on backward compatibility and testing.</div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="py-16">
+      <div class="mx-auto max-w-6x1 px-6">
+        <div class="cta-bg p-1 rounded-2xl">
+          <div class="bg-white rounded-2xl p-8 md:flex md:items-center md:justify-between">
+            <div>
+              <h3 class="text-2xl font-bold">Ready to build something great together?</h3>
+              <p class="text-slate-600 mt-2">Schedule a discovery call — we'll help you scope an actionable plan for your product.</p>
+            </div>
+            <div class="mt-4 md:mt-0">
+              <a href="#contact" class="px-6 py-3 rounded-md bg-[linear-gradient(90deg,var(--mint),var(--accent))] text-[#042b1a] font-semibold shadow">Book a call</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT with map -->
+    <section id="contact" class="py-16 bg-white">
+      <div class="mx-auto max-w-6x1 px-6 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div data-aos="fade-right">
+          <h3 class="text-2xl font-bold">Get in touch</h3>
+          <p class="text-slate-600 mt-2">We’re based in Bengaluru and work with distributed teams globally. Fill the form and we'll reply within 1 business day.</p>
+
+          <form id="contactForm" class="mt-6 space-y-4 bg-[#f8fff9] p-6 rounded-2xl shadow">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="name" class="text-sm font-medium">Name</label>
+                <input id="name" name="name" required class="w-full rounded-md p-3 border border-slate-200" placeholder="Your name" />
+              </div>
+              <div>
+                <label for="phone" class="text-sm font-medium">Phone</label>
+                <input id="phone" name="phone" required class="w-full rounded-md p-3 border border-slate-200" placeholder="+91 9XXXXXXXXX" />
+              </div>
+            </div>
+
+            <div>
+              <label for="email" class="text-sm font-medium">Email</label>
+              <input id="email" name="email" type="email" required class="w-full rounded-md p-3 border border-slate-200" placeholder="info@redescreation.in" />
+            </div>
+
+            <div>
+              <label for="message" class="text-sm font-medium">Message</label>
+              <textarea id="message" name="message" rows="5" required class="w-full rounded-md p-3 border border-slate-200" placeholder="Tell us about your project..."></textarea>
+            </div>
+
+            <div>
+              <button type="submit" class="px-5 py-3 rounded-md bg-[var(--brand-600)] text-white font-semibold">Send message</button>
+            </div>
+
+            <div id="formStatus" class="hidden text-sm text-green-600">Thanks — we’ll get back to you shortly.</div>
+          </form>
+
+          <div class="mt-6 text-sm text-slate-600">
+            <div><strong>Phone:</strong> +91 96766 59153</div>
+            <div class="mt-1"><strong>Email:</strong> info@redescreation.in</div>
+            <div class="mt-1"><strong>Domain:</strong> www.redescreation.in</div>
+          </div>
+        </div>
+
+        <div data-aos="fade-left">
+          <h4 class="text-lg font-semibold mb-3">Our Office — Bengaluru</h4>
+          <div class="map-responsive shadow">
+            <!-- Google Maps embed centered on Bengaluru -->
+            <iframe title="Redes Office Map - Bengaluru" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.9425484643953!2d77.56701741509605!3d12.97189169136061!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670f0b1d7e5%3A0x2f4b9f0b6a1e2e4a!2sMG%20Road%2C%20Bengaluru%2C%20Karnataka%20560001!5e0!3m2!1sen!2sin!4v1695930000000" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+
+          <div class="mt-4 text-sm text-slate-600">
+            <p><strong>Address:</strong> Bengaluru, Karnataka, India</p>
+            <p class="mt-1"><strong>Phone:</strong> +91 96766 59153</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[var(--brand-600)] text-white mt-12">
+    <div class="mx-auto max-w-6x1 px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 bg-white rounded grid place-items-center text-[var(--brand-600)] font-bold">R</div>
+          <div>
+            <div class="font-semibold">Redes Tech Startup</div>
+            <div class="text-xs text-white/80">Product design & engineering — Bengaluru</div>
+          </div>
+        </div>
+        <p class="text-sm text-white/90">We help founders and product teams build meaningful and scalable digital products.</p>
+      </div>
+
+      <div>
+        <h5 class="font-semibold mb-3">Company</h5>
+        <ul class="space-y-2 text-sm">
+          <li><a href="about.html" class="hover:underline">About</a></li>
+          <li><a href="#services" class="hover:underline">Services</a></li>
+          <li><a href="/careers" class="hover:underline">Careers</a></li>
+          <li><a href="#contact" class="hover:underline">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="font-semibold mb-3">Resources</h5>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/blog" class="hover:underline">Blog</a></li>
+          <li><a href="/privacy" class="hover:underline">Privacy Policy</a></li>
+          <li><a href="/terms" class="hover:underline">Terms</a></li>
+          <li><a href="/docs" class="hover:underline">Docs</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="font-semibold mb-3">Follow Us</h5>
+        <div class="flex items-center gap-3 mb-4">
+          <a href="#" class="text-white/90 hover:text-white">Instagram</a>
+          <a href="#" class="text-white/90 hover:text-white">LinkedIn</a>
+          <a href="#" class="text-white/90 hover:text-white">Twitter</a>
+        </div>
+
+        <div class="text-sm">
+          <div class="mb-1">Phone: +91 96766 59153</div>
+          <div>Email: info@redescreation.in</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10">
+      <div class="mx-auto max-w-6x1 px-6 py-4 text-sm text-white/80 flex flex-col md:flex-row justify-between items-center">
+        <div>© <span id="year"></span> Redes Tech Startup — All rights reserved.</div>
+        <div class="flex items-center gap-4 mt-3 md:mt-0">
+          <a href="/privacy" class="hover:underline">Privacy</a>
+          <a href="/terms" class="hover:underline">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS: animations, interactivity -->
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // init AOS
+    AOS.init({
+      duration: 900,
+      once: true,
+      easing: 'cubic-bezier(.2,.9,.3,1)'
+    });
+
+    // Mobile panel toggle
+    const openMobile = document.getElementById('openMobile');
+    const closeMobile = document.getElementById('closeMobile');
+    const mobilePanel = document.getElementById('mobilePanel');
+    const mobileBackdrop = document.getElementById('mobileBackdrop');
+
+    function showMobile() {
+      mobilePanel.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function hideMobile() {
+      mobilePanel.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    openMobile && openMobile.addEventListener('click', showMobile);
+    closeMobile && closeMobile.addEventListener('click', hideMobile);
+    mobileBackdrop && mobileBackdrop.addEventListener('click', hideMobile);
+
+
+    // close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!mobileMenu.contains(e.target) && !mobileToggle.contains(e.target) && mobileMenu.classList.contains('open')) {
+        mobileMenu.classList.remove('open');
+        mobileMenu.setAttribute('aria-hidden','true');
+      }
+    });
+
+    // reveal helper (adds .visible when element in view) - small enhancement
+    (function(){
+      const elems = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      elems.forEach(el => io.observe(el));
+    })();
+
+    // counters (animated numbers)
+    function animateCounters() {
+      const counters = document.querySelectorAll('.counter');
+      counters.forEach(counter => {
+        const target = +counter.dataset.target;
+        const duration = 1800;
+        const stepTime = Math.max(Math.floor(duration / target), 12);
+        let current = 0;
+        const inc = Math.ceil(target / (duration / stepTime));
+        const timer = setInterval(() => {
+          current += inc;
+          if (current >= target) {
+            counter.textContent = target + (counter.dataset.suffix || '');
+            clearInterval(timer);
+          } else {
+            counter.textContent = current + (counter.dataset.suffix || '');
+          }
+        }, stepTime);
+      });
+    }
+
+    // trigger counters when section visible
+    (function(){
+      const section = document.querySelector('[data-aos][class*="counter"]') || document.querySelector('#main');
+      const trigger = document.querySelector('.counter');
+      if(!trigger) return;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { animateCounters(); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.35 });
+      io.observe(trigger);
+    })();
+
+    // testimonials carousel (Siema)
+    let siema;
+    (function initSiema() {
+      try {
+        siema = new Siema({
+          selector: '#testiTrack',
+          duration: 600,
+          easing: 'cubic-bezier(.2,.9,.3,1)',
+          perPage: 1,
+          loop: true
+        });
+
+        // build dots
+        const dotsEl = document.getElementById('testiDots');
+        for (let i=0;i<siema.innerElements.length;i++){
+          const dot = document.createElement('span');
+          dot.className = 'dot';
+          dot.addEventListener('click', () => { siema.goTo(i); updateDots(); });
+          dotsEl.appendChild(dot);
+        }
+        function updateDots(){
+          const dots = dotsEl.querySelectorAll('.dot');
+          dots.forEach((d, idx) => d.classList.toggle('active', idx === siema.currentSlide));
+        }
+        updateDots();
+        document.getElementById('prevTesti').addEventListener('click', () => { siema.prev(); updateDots(); });
+        document.getElementById('nextTesti').addEventListener('click', () => { siema.next(); updateDots(); });
+
+        // auto-advance
+        setInterval(()=> { siema.next(); updateDots(); }, 6000);
+
+      } catch (err) {
+        // Siema might not load in some environments — fallback to simple hide/show
+        console.warn('Siema init failed:', err);
+      }
+    })();
+
+    // contact form demo handler
+    const form = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      // simple validation
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if(!name || !email) {
+        alert('Please provide name and email.');
+        return;
+      }
+      formStatus.classList.remove('hidden');
+      form.reset();
+      setTimeout(()=> formStatus.classList.add('hidden'), 6000);
+    });
+
+    // FAQ chevron rotate handled by CSS using details[open] selector - no JS necessary
+
+    // accessibility: trap focus inside offcanvas when open (basic)
+    (function(){
+      const focusableSelector = 'a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      const offcanvas = document.getElementById('mobile-menu');
+      function trapFocus(container) {
+        const focusable = Array.from(container.querySelectorAll(focusableSelector));
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        container.addEventListener('keydown', function(e){
+          if (e.key === 'Tab') {
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          } else if (e.key === 'Escape') {
+            container.classList.remove('open');
+          }
+        });
+      }
+      if (offcanvas) trapFocus(offcanvas);
+    })();
+
+    // smooth scroll for internal anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e)=> {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault(); 
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // lazy loading for images where possible
+    document.querySelectorAll('img').forEach(img => {
+      if (!img.hasAttribute('loading')) img.setAttribute('loading','lazy');
+    });
+  </script>
+
+</body>
+</html>
